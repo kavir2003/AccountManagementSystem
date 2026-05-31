@@ -1,0 +1,137 @@
+<div class="page-container">
+  <div class="glass-card">
+
+    <div class="page-header">
+      <h2>Persons</h2>
+      <p>Search, create, edit and delete persons linked to accounts.</p>
+    </div>
+
+    <div class="alert alert-danger" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- SEARCH -->
+    <div class="section-card mb-4">
+      <h4>Find Person or Account</h4>
+
+      <input class="form-control search-input"
+             placeholder="Search by ID Number, Surname or Account Number"
+             [(ngModel)]="search"
+             (keyup)="loadPersons()">
+    </div>
+
+    <!-- CREATE PERSON -->
+    <div class="section-card mb-4">
+      <h4>Create New Person</h4>
+
+      <form (ngSubmit)="createPerson()">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>ID Number</label>
+            <input class="form-control"
+                   name="idNumber"
+                   [(ngModel)]="newPerson.idNumber"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label>First Name</label>
+            <input class="form-control"
+                   name="firstName"
+                   [(ngModel)]="newPerson.firstName"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label>Surname</label>
+            <input class="form-control"
+                   name="surname"
+                   [(ngModel)]="newPerson.surname"
+                   required>
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input class="form-control"
+                   name="email"
+                   [(ngModel)]="newPerson.email">
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input class="form-control"
+                   name="phoneNumber"
+                   [(ngModel)]="newPerson.phoneNumber">
+          </div>
+
+        </div>
+
+        <button class="btn btn-primary mt-3" type="submit">
+          Create Person
+        </button>
+      </form>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrapper">
+      <table class="table professional-table">
+        <thead>
+          <tr>
+            <th>ID Number</th>
+            <th>First Name</th>
+            <th>Surname</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th class="actions-column">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let p of persons">
+            <td>{{ p.idNumber }}</td>
+            <td>{{ p.firstName }}</td>
+            <td>{{ p.surname }}</td>
+            <td>{{ p.email }}</td>
+            <td>{{ p.phoneNumber }}</td>
+            <td class="actions-cell">
+              <a class="btn btn-sm btn-edit"
+                 [routerLink]="['/persons', p.id]">
+                Edit
+              </a>
+
+              <button class="btn btn-sm btn-delete"
+                      (click)="deletePerson(p.id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="persons.length === 0">
+            <td colspan="6" class="text-center text-muted">
+              No persons found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PAGING -->
+    <div class="pagination-area">
+      <button class="btn btn-secondary btn-sm"
+              (click)="previousPage()"
+              [disabled]="page === 1">
+        Previous
+      </button>
+
+      <span>Page {{ page }}</span>
+
+      <button class="btn btn-secondary btn-sm"
+              (click)="nextPage()"
+              [disabled]="page * pageSize >= totalRecords">
+        Next
+      </button>
+    </div>
+
+  </div>
+</div>

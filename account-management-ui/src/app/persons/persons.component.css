@@ -1,0 +1,155 @@
+.page-header {
+  margin-bottom: 25px;
+}
+
+  .page-header h2 {
+    margin-bottom: 5px;
+  }
+
+  .page-header p {
+    color: #cde7ef;
+    margin-bottom: 0;
+  }
+
+.section-card {
+  background: rgba(255, 255, 255, 0.96);
+  color: #111;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 234, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+  .section-card h4 {
+    color: #061923;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+.search-input {
+  max-width: 550px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 18px;
+  align-items: end;
+}
+
+.form-group label {
+  display: block;
+  color: #111;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+  border: 1px solid #cfd8dc;
+  font-size: 0.95rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.professional-table {
+  width: 100%;
+  margin-bottom: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: #ffffff;
+}
+
+  .professional-table th,
+  .professional-table td {
+    border: 1px solid #cfd8dc;
+    padding: 12px 10px;
+    vertical-align: middle;
+    word-wrap: break-word;
+  }
+
+  .professional-table th {
+    background: #061923;
+    color: #ffffff;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .professional-table td {
+    color: #111;
+    font-size: 0.92rem;
+  }
+
+.actions-column {
+  width: 120px;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+}
+
+.btn-edit {
+  background: #00a6c8;
+  color: white;
+  border: none;
+}
+
+  .btn-edit:hover {
+    background: #008cab;
+    color: white;
+  }
+
+.btn-delete {
+  background: #d63031;
+  color: white;
+  border: none;
+}
+
+  .btn-delete:hover {
+    background: #b71c1c;
+    color: white;
+  }
+
+.pagination-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 22px 0 5px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .actions-cell {
+    flex-direction: column;
+  }
+}

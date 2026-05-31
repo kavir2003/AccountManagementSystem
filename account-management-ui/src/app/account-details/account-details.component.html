@@ -1,0 +1,126 @@
+<div class="container mt-4" *ngIf="account">
+  <h2>Account Details</h2>
+
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">Edit Account</div>
+
+    <div class="card-body">
+      <form (ngSubmit)="saveAccount()">
+        <div class="mb-3">
+          <label>Account Number</label>
+          <input class="form-control" name="accountNumber" [(ngModel)]="account.accountNumber" required>
+        </div>
+
+        <div class="mb-3">
+          <label>Outstanding Balance</label>
+          <input class="form-control" [value]="account.outstandingBalance" disabled>
+          <small class="text-muted">Balance is updated automatically by transactions.</small>
+        </div>
+
+        <div class="mb-3">
+          <label>Status</label>
+          <input class="form-control" [value]="account.accountStatus?.name" disabled>
+        </div>
+
+        <button class="btn btn-primary">Save Account</button>
+
+        <button type="button"
+                class="btn btn-danger ms-2"
+                (click)="closeAccount()"
+                *ngIf="account.accountStatusId === 1">
+          Close Account
+        </button>
+
+        <button type="button"
+                class="btn btn-success ms-2"
+                (click)="openAccount()"
+                *ngIf="account.accountStatusId === 2">
+          Re-open Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-header">Add Transaction</div>
+
+    <div class="card-body">
+      <form (ngSubmit)="addTransaction()">
+        <div class="row">
+          <div class="col-md-3 mb-3">
+            <label>Transaction Date</label>
+            <input type="date"
+                   class="form-control"
+                   name="transactionDate"
+                   [(ngModel)]="newTransaction.transactionDate"
+                   required>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label>Type</label>
+            <select class="form-control" name="transactionType" [(ngModel)]="newTransaction.transactionType">
+              <option value="Debit">Debit</option>
+              <option value="Credit">Credit</option>
+            </select>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label>Amount</label>
+            <input type="number"
+                   class="form-control"
+                   name="amount"
+                   [(ngModel)]="newTransaction.amount"
+                   required>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label>Description</label>
+            <input class="form-control"
+                   name="description"
+                   [(ngModel)]="newTransaction.description">
+          </div>
+        </div>
+
+        <button class="btn btn-success">Add Transaction</button>
+      </form>
+    </div>
+  </div>
+
+  <h3>Transactions</h3>
+
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Capture Date</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Description</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let t of account.transactions">
+        <td>{{ t.transactionDate | date }}</td>
+        <td>{{ t.captureDate | date:'short' }}</td>
+        <td>{{ t.transactionType }}</td>
+        <td>{{ t.amount }}</td>
+        <td>{{ t.description }}</td>
+        <td>
+          <a class="btn btn-sm btn-primary" [routerLink]="['/transactions', t.id]">
+            Edit Transaction
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

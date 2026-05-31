@@ -1,0 +1,16 @@
+# Angular
+node_modules/
+dist/
+.angular/
+
+# ASP.NET Core
+bin/
+obj/
+.vs/
+
+# Logs
+*.log
+
+# User files
+*.user
+*.suo

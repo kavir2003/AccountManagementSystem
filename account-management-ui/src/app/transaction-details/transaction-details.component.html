@@ -1,0 +1,60 @@
+<div class="container mt-4" *ngIf="transaction">
+  <h2>Transaction Details</h2>
+
+  <div class="alert alert-danger" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="card">
+    <div class="card-header">Edit Transaction</div>
+
+    <div class="card-body">
+      <form (ngSubmit)="saveTransaction()">
+        <div class="mb-3">
+          <label>Transaction Date</label>
+          <input type="date"
+                 class="form-control"
+                 name="transactionDate"
+                 [(ngModel)]="transaction.transactionDate"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label>Capture Date</label>
+          <input class="form-control" [value]="transaction.captureDate | date:'short'" disabled>
+          <small class="text-muted">Capture date is controlled by the system.</small>
+        </div>
+
+        <div class="mb-3">
+          <label>Type</label>
+          <select class="form-control" name="transactionType" [(ngModel)]="transaction.transactionType">
+            <option value="Debit">Debit</option>
+            <option value="Credit">Credit</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label>Amount</label>
+          <input type="number"
+                 class="form-control"
+                 name="amount"
+                 [(ngModel)]="transaction.amount"
+                 required>
+        </div>
+
+        <div class="mb-3">
+          <label>Description</label>
+          <input class="form-control"
+                 name="description"
+                 [(ngModel)]="transaction.description">
+        </div>
+
+        <button class="btn btn-primary">Save Transaction</button>
+      </form>
+    </div>
+  </div>
+</div>

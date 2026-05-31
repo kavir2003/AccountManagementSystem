@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container">
+    <a class="navbar-brand logo-link" routerLink="/home">
+      <div class="logo-circle">AM</div>
+      <span>Account Management</span>
+    </a>
+
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link" routerLink="/home">Home</a>
+      <a class="nav-link" routerLink="/about">About</a>
+      <a class="nav-link" routerLink="/contact">Contact</a>
+
+      <a class="nav-link" routerLink="/login" *ngIf="!isLoggedIn()">Login</a>
+
+      <a class="nav-link" routerLink="/persons" *ngIf="isLoggedIn()">Persons</a>
+
+      <button class="btn btn-outline-info ms-3"
+              type="button"
+              *ngIf="isLoggedIn()"
+              (click)="logout()">
+        Logout
+      </button>
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
